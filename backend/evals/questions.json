@@ -1,0 +1,1975 @@
+[
+  {
+    "id": "q01",
+    "difficulty": "easy",
+    "split": "test",
+    "question": "How many sales orders are there in total?",
+    "sql": "SELECT count(*) FROM sales.salesorderheader",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        31465
+      ]
+    ]
+  },
+  {
+    "id": "q02",
+    "difficulty": "easy",
+    "split": "dev",
+    "question": "How many sales orders were placed online?",
+    "sql": "SELECT count(*) FROM sales.salesorderheader WHERE onlineorderflag",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        27659
+      ]
+    ]
+  },
+  {
+    "id": "q03",
+    "difficulty": "easy",
+    "split": "test",
+    "question": "What is the total amount due across all sales orders, including tax and freight?",
+    "sql": "SELECT sum(totaldue) FROM sales.salesorderheader",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        123216786.1159
+      ]
+    ]
+  },
+  {
+    "id": "q04",
+    "difficulty": "easy",
+    "split": "test",
+    "question": "How many sales orders were placed in 2024?",
+    "sql": "SELECT count(*) FROM sales.salesorderheader\nWHERE orderdate >= '2024-01-01' AND orderdate < '2025-01-01'",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        14244
+      ]
+    ]
+  },
+  {
+    "id": "q05",
+    "difficulty": "easy",
+    "split": "dev",
+    "question": "What is the date of the first sales order and the date of the most recent one?",
+    "sql": "SELECT min(orderdate)::date, max(orderdate)::date FROM sales.salesorderheader",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "2022-05-30",
+        "2025-06-29"
+      ]
+    ]
+  },
+  {
+    "id": "q06",
+    "difficulty": "easy",
+    "split": "dev",
+    "question": "How many products are in the catalogue?",
+    "sql": "SELECT count(*) FROM production.product",
+    "tables": [
+      "production.product"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        504
+      ]
+    ]
+  },
+  {
+    "id": "q07",
+    "difficulty": "easy",
+    "split": "dev",
+    "question": "How many products do we make ourselves rather than buy?",
+    "sql": "SELECT count(*) FROM production.product WHERE makeflag",
+    "tables": [
+      "production.product"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        239
+      ]
+    ]
+  },
+  {
+    "id": "q08",
+    "difficulty": "easy",
+    "split": "test",
+    "question": "List the names and list prices of the products that cost more than 3,000 at list price.",
+    "sql": "SELECT name, listprice FROM production.product WHERE listprice > 3000",
+    "tables": [
+      "production.product"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Mountain-100 Black, 38",
+        3374.99
+      ],
+      [
+        "Mountain-100 Black, 42",
+        3374.99
+      ],
+      [
+        "Mountain-100 Black, 44",
+        3374.99
+      ],
+      [
+        "Mountain-100 Black, 48",
+        3374.99
+      ],
+      [
+        "Mountain-100 Silver, 38",
+        3399.99
+      ],
+      [
+        "Mountain-100 Silver, 42",
+        3399.99
+      ],
+      [
+        "Mountain-100 Silver, 44",
+        3399.99
+      ],
+      [
+        "Mountain-100 Silver, 48",
+        3399.99
+      ],
+      [
+        "Road-150 Red, 44",
+        3578.27
+      ],
+      [
+        "Road-150 Red, 48",
+        3578.27
+      ],
+      [
+        "Road-150 Red, 52",
+        3578.27
+      ],
+      [
+        "Road-150 Red, 56",
+        3578.27
+      ],
+      [
+        "Road-150 Red, 62",
+        3578.27
+      ]
+    ]
+  },
+  {
+    "id": "q09",
+    "difficulty": "easy",
+    "split": "test",
+    "question": "How many products are there in each colour? Leave out products with no colour recorded.",
+    "sql": "SELECT color, count(*) FROM production.product\nWHERE color IS NOT NULL GROUP BY color",
+    "tables": [
+      "production.product"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Black",
+        93
+      ],
+      [
+        "Blue",
+        26
+      ],
+      [
+        "Grey",
+        1
+      ],
+      [
+        "Multi",
+        8
+      ],
+      [
+        "Red",
+        38
+      ],
+      [
+        "Silver",
+        43
+      ],
+      [
+        "Silver/Black",
+        7
+      ],
+      [
+        "White",
+        4
+      ],
+      [
+        "Yellow",
+        36
+      ]
+    ]
+  },
+  {
+    "id": "q10",
+    "difficulty": "easy",
+    "split": "dev",
+    "question": "How many current employees are there?",
+    "sql": "SELECT count(*) FROM humanresources.employee WHERE currentflag",
+    "tables": [
+      "humanresources.employee"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        290
+      ]
+    ]
+  },
+  {
+    "id": "q11",
+    "difficulty": "easy",
+    "split": "dev",
+    "question": "How many current employees are women?",
+    "sql": "SELECT count(*) FROM humanresources.employee\nWHERE currentflag AND gender = 'F'",
+    "tables": [
+      "humanresources.employee"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        84
+      ]
+    ]
+  },
+  {
+    "id": "q12",
+    "difficulty": "easy",
+    "split": "test",
+    "question": "What are the names of the departments in the Manufacturing group?",
+    "sql": "SELECT name FROM humanresources.department WHERE groupname = 'Manufacturing'",
+    "tables": [
+      "humanresources.department"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Production Control"
+      ],
+      [
+        "Production"
+      ]
+    ]
+  },
+  {
+    "id": "q13",
+    "difficulty": "easy",
+    "split": "dev",
+    "question": "How many active vendors do we have?",
+    "sql": "SELECT count(*) FROM purchasing.vendor WHERE activeflag",
+    "tables": [
+      "purchasing.vendor"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        100
+      ]
+    ]
+  },
+  {
+    "id": "q14",
+    "difficulty": "easy",
+    "split": "dev",
+    "question": "How many vendors are there for each credit rating?",
+    "sql": "SELECT creditrating, count(*) FROM purchasing.vendor GROUP BY creditrating",
+    "tables": [
+      "purchasing.vendor"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        1,
+        84
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "q15",
+    "difficulty": "easy",
+    "split": "dev",
+    "question": "What is the largest amount due on a single sales order, including tax and freight?",
+    "sql": "SELECT max(totaldue) FROM sales.salesorderheader",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        187487.825
+      ]
+    ]
+  },
+  {
+    "id": "q16",
+    "difficulty": "easy",
+    "split": "dev",
+    "question": "How many units were scrapped across all work orders?",
+    "sql": "SELECT sum(scrappedqty) FROM production.workorder",
+    "tables": [
+      "production.workorder"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        10651
+      ]
+    ]
+  },
+  {
+    "id": "q17",
+    "difficulty": "easy",
+    "split": "test",
+    "question": "What is the average rating in product reviews?",
+    "sql": "SELECT avg(rating) FROM production.productreview",
+    "tables": [
+      "production.productreview"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        4.0
+      ]
+    ]
+  },
+  {
+    "id": "q18",
+    "difficulty": "easy",
+    "split": "dev",
+    "question": "How many products have stopped being sold, meaning they have a sell end date?",
+    "sql": "SELECT count(*) FROM production.product WHERE sellenddate IS NOT NULL",
+    "tables": [
+      "production.product"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        98
+      ]
+    ]
+  },
+  {
+    "id": "q19",
+    "difficulty": "easy",
+    "split": "dev",
+    "question": "Which sales territories are in Europe?",
+    "sql": "SELECT name FROM sales.salesterritory WHERE \"group\" = 'Europe'",
+    "tables": [
+      "sales.salesterritory"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "France"
+      ],
+      [
+        "Germany"
+      ],
+      [
+        "United Kingdom"
+      ]
+    ]
+  },
+  {
+    "id": "q20",
+    "difficulty": "easy",
+    "split": "dev",
+    "question": "How many units of stock do we hold across all warehouse locations?",
+    "sql": "SELECT sum(quantity) FROM production.productinventory",
+    "tables": [
+      "production.productinventory"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        335974
+      ]
+    ]
+  },
+  {
+    "id": "q21",
+    "difficulty": "medium",
+    "split": "test",
+    "question": "How many products are there in each product category?",
+    "sql": "SELECT c.name, count(*)\nFROM production.product p\nJOIN production.productsubcategory s USING (productsubcategoryid)\nJOIN production.productcategory c USING (productcategoryid)\nGROUP BY c.name",
+    "tables": [
+      "production.product",
+      "production.productcategory",
+      "production.productsubcategory"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Accessories",
+        29
+      ],
+      [
+        "Bikes",
+        97
+      ],
+      [
+        "Clothing",
+        35
+      ],
+      [
+        "Components",
+        134
+      ]
+    ]
+  },
+  {
+    "id": "q22",
+    "difficulty": "medium",
+    "split": "test",
+    "question": "What is the total revenue for each product category, after discounts and before tax and freight?",
+    "sql": "SELECT c.name, sum(d.orderqty * d.unitprice * (1 - d.unitpricediscount)) AS revenue\nFROM sales.salesorderdetail d\nJOIN production.product p USING (productid)\nJOIN production.productsubcategory s USING (productsubcategoryid)\nJOIN production.productcategory c USING (productcategoryid)\nGROUP BY c.name",
+    "tables": [
+      "production.product",
+      "production.productcategory",
+      "production.productsubcategory",
+      "sales.salesorderdetail"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Accessories",
+        1272072.8839
+      ],
+      [
+        "Bikes",
+        94651172.7047
+      ],
+      [
+        "Clothing",
+        2120542.5248
+      ],
+      [
+        "Components",
+        11802593.2864
+      ]
+    ]
+  },
+  {
+    "id": "q23",
+    "difficulty": "medium",
+    "split": "test",
+    "question": "Which 5 products have sold the most units? Show the product name and units sold.",
+    "sql": "SELECT p.name, sum(d.orderqty) AS units\nFROM sales.salesorderdetail d\nJOIN production.product p USING (productid)\nGROUP BY p.productid, p.name\nORDER BY units DESC LIMIT 5",
+    "tables": [
+      "production.product",
+      "sales.salesorderdetail"
+    ],
+    "ordered": true,
+    "answer": [
+      [
+        "AWC Logo Cap",
+        8311
+      ],
+      [
+        "Water Bottle - 30 oz.",
+        6815
+      ],
+      [
+        "Sport-100 Helmet, Blue",
+        6743
+      ],
+      [
+        "Long-Sleeve Logo Jersey, L",
+        6592
+      ],
+      [
+        "Sport-100 Helmet, Black",
+        6532
+      ]
+    ]
+  },
+  {
+    "id": "q24",
+    "difficulty": "medium",
+    "split": "test",
+    "question": "Which 10 products bring in the most revenue after discounts, before tax and freight? Show the product name and revenue.",
+    "sql": "SELECT p.name, sum(d.orderqty * d.unitprice * (1 - d.unitpricediscount)) AS revenue\nFROM sales.salesorderdetail d\nJOIN production.product p USING (productid)\nGROUP BY p.productid, p.name\nORDER BY revenue DESC LIMIT 10",
+    "tables": [
+      "production.product",
+      "sales.salesorderdetail"
+    ],
+    "ordered": true,
+    "answer": [
+      [
+        "Mountain-200 Black, 38",
+        4400592.8004
+      ],
+      [
+        "Mountain-200 Black, 42",
+        4009494.7618
+      ],
+      [
+        "Mountain-200 Silver, 38",
+        3693678.0253
+      ],
+      [
+        "Mountain-200 Silver, 42",
+        3438478.8604
+      ],
+      [
+        "Mountain-200 Silver, 46",
+        3434256.9419
+      ],
+      [
+        "Mountain-200 Black, 46",
+        3309673.2169
+      ],
+      [
+        "Road-250 Black, 44",
+        2516857.3149
+      ],
+      [
+        "Road-250 Black, 48",
+        2347655.9535
+      ],
+      [
+        "Road-250 Black, 52",
+        2012447.775
+      ],
+      [
+        "Road-150 Red, 56",
+        1847818.628
+      ]
+    ]
+  },
+  {
+    "id": "q25",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "What is the order subtotal by sales territory, from highest to lowest?",
+    "sql": "SELECT t.name, sum(h.subtotal) AS subtotal\nFROM sales.salesorderheader h\nJOIN sales.salesterritory t USING (territoryid)\nGROUP BY t.name\nORDER BY subtotal DESC",
+    "tables": [
+      "sales.salesorderheader",
+      "sales.salesterritory"
+    ],
+    "ordered": true,
+    "answer": [
+      [
+        "Southwest",
+        24184609.6011
+      ],
+      [
+        "Canada",
+        16355770.4553
+      ],
+      [
+        "Northwest",
+        16084942.5482
+      ],
+      [
+        "Australia",
+        10655335.9598
+      ],
+      [
+        "Central",
+        7909009.0062
+      ],
+      [
+        "Southeast",
+        7879655.0731
+      ],
+      [
+        "United Kingdom",
+        7670721.0356
+      ],
+      [
+        "France",
+        7251555.6473
+      ],
+      [
+        "Northeast",
+        6939374.4813
+      ],
+      [
+        "Germany",
+        4915407.596
+      ]
+    ]
+  },
+  {
+    "id": "q26",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "For each year, how many sales orders were there and what was their total subtotal?",
+    "sql": "SELECT extract(year FROM orderdate)::int AS year, count(*), sum(subtotal)\nFROM sales.salesorderheader\nGROUP BY year",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        2022,
+        1692,
+        14561051.5915
+      ],
+      [
+        2023,
+        3830,
+        31604921.9474
+      ],
+      [
+        2024,
+        14244,
+        43671889.5037
+      ],
+      [
+        2025,
+        11699,
+        20008518.3613
+      ]
+    ]
+  },
+  {
+    "id": "q27",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "Show the total order subtotal for each month of 2024 in date order. Give the month as a number from 1 to 12.",
+    "sql": "SELECT extract(month FROM orderdate)::int AS month, sum(subtotal)\nFROM sales.salesorderheader\nWHERE orderdate >= '2024-01-01' AND orderdate < '2025-01-01'\nGROUP BY month ORDER BY month",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": true,
+    "answer": [
+      [
+        1,
+        2087872.4623
+      ],
+      [
+        2,
+        2343260.2335
+      ],
+      [
+        3,
+        3407037.4116
+      ],
+      [
+        4,
+        2533057.4108
+      ],
+      [
+        5,
+        3258341.1307
+      ],
+      [
+        6,
+        5063798.3819
+      ],
+      [
+        7,
+        4918580.1886
+      ],
+      [
+        8,
+        3325296.0977
+      ],
+      [
+        9,
+        4539828.9954
+      ],
+      [
+        10,
+        4820725.3298
+      ],
+      [
+        11,
+        3291238.2857
+      ],
+      [
+        12,
+        4082853.5757
+      ]
+    ]
+  },
+  {
+    "id": "q28",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "How much higher is the average order subtotal for orders not placed online than for online orders?",
+    "sql": "SELECT avg(subtotal) FILTER (WHERE NOT onlineorderflag)\n     - avg(subtotal) FILTER (WHERE onlineorderflag)\nFROM sales.salesorderheader",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        20086.1327
+      ]
+    ]
+  },
+  {
+    "id": "q29",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "Who are the top 5 salespeople by total order subtotal? Show first name, last name and subtotal.",
+    "sql": "SELECT p.firstname, p.lastname, sum(h.subtotal) AS subtotal\nFROM sales.salesorderheader h\nJOIN person.person p ON p.businessentityid = h.salespersonid\nGROUP BY p.businessentityid, p.firstname, p.lastname\nORDER BY subtotal DESC LIMIT 5",
+    "tables": [
+      "person.person",
+      "sales.salesorderheader"
+    ],
+    "ordered": true,
+    "answer": [
+      [
+        "Linda",
+        "Mitchell",
+        10367007.4265
+      ],
+      [
+        "Jillian",
+        "Carson",
+        10065803.5404
+      ],
+      [
+        "Michael",
+        "Blythe",
+        9293903.0046
+      ],
+      [
+        "Jae",
+        "Pak",
+        8503338.6457
+      ],
+      [
+        "Tsvi",
+        "Reiter",
+        7171012.7501
+      ]
+    ]
+  },
+  {
+    "id": "q30",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "Which 10 stores have the highest total order subtotal? Show the store name and subtotal.",
+    "sql": "SELECT s.name, sum(h.subtotal) AS subtotal\nFROM sales.salesorderheader h\nJOIN sales.customer c USING (customerid)\nJOIN sales.store s ON s.businessentityid = c.storeid\nGROUP BY s.businessentityid, s.name\nORDER BY subtotal DESC LIMIT 10",
+    "tables": [
+      "sales.customer",
+      "sales.salesorderheader",
+      "sales.store"
+    ],
+    "ordered": true,
+    "answer": [
+      [
+        "Brakes and Gears",
+        877107.1923
+      ],
+      [
+        "Excellent Riding Supplies",
+        853849.1795
+      ],
+      [
+        "Vigorous Exercise Company",
+        841908.7707
+      ],
+      [
+        "Totes & Baskets Company",
+        816755.5763
+      ],
+      [
+        "Retail Mall",
+        799277.895
+      ],
+      [
+        "Corner Bicycle Supply",
+        787773.0438
+      ],
+      [
+        "Outdoor Equipment Store",
+        746317.5293
+      ],
+      [
+        "Thorough Parts and Repair Services",
+        740985.8338
+      ],
+      [
+        "Health Spa, Limited",
+        730798.7139
+      ],
+      [
+        "Fitness Toy Store",
+        727272.6493
+      ]
+    ]
+  },
+  {
+    "id": "q31",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "How many current employees are in each department today?",
+    "sql": "SELECT d.name, count(*)\nFROM humanresources.employeedepartmenthistory h\nJOIN humanresources.department d USING (departmentid)\nJOIN humanresources.employee e USING (businessentityid)\nWHERE h.enddate IS NULL AND e.currentflag\nGROUP BY d.name",
+    "tables": [
+      "humanresources.department",
+      "humanresources.employee",
+      "humanresources.employeedepartmenthistory"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Document Control",
+        5
+      ],
+      [
+        "Engineering",
+        6
+      ],
+      [
+        "Executive",
+        2
+      ],
+      [
+        "Facilities and Maintenance",
+        7
+      ],
+      [
+        "Finance",
+        10
+      ],
+      [
+        "Human Resources",
+        6
+      ],
+      [
+        "Information Services",
+        10
+      ],
+      [
+        "Marketing",
+        9
+      ],
+      [
+        "Production Control",
+        6
+      ],
+      [
+        "Production",
+        179
+      ],
+      [
+        "Purchasing",
+        12
+      ],
+      [
+        "Quality Assurance",
+        6
+      ],
+      [
+        "Research and Development",
+        4
+      ],
+      [
+        "Sales",
+        18
+      ],
+      [
+        "Shipping and Receiving",
+        6
+      ],
+      [
+        "Tool Design",
+        4
+      ]
+    ]
+  },
+  {
+    "id": "q32",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "How many orders were shipped to each country? Show the country name and number of orders.",
+    "sql": "SELECT cr.name, count(*)\nFROM sales.salesorderheader h\nJOIN person.address a ON a.addressid = h.shiptoaddressid\nJOIN person.stateprovince sp USING (stateprovinceid)\nJOIN person.countryregion cr USING (countryregioncode)\nGROUP BY cr.name",
+    "tables": [
+      "person.address",
+      "person.countryregion",
+      "person.stateprovince",
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Australia",
+        6843
+      ],
+      [
+        "Canada",
+        4067
+      ],
+      [
+        "France",
+        2672
+      ],
+      [
+        "Germany",
+        2623
+      ],
+      [
+        "United Kingdom",
+        3219
+      ],
+      [
+        "United States",
+        12041
+      ]
+    ]
+  },
+  {
+    "id": "q33",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "Which 5 vendors have we spent the most with, based on purchase order subtotals? Show the vendor name and total.",
+    "sql": "SELECT v.name, sum(h.subtotal) AS total\nFROM purchasing.purchaseorderheader h\nJOIN purchasing.vendor v ON v.businessentityid = h.vendorid\nGROUP BY v.businessentityid, v.name\nORDER BY total DESC LIMIT 5",
+    "tables": [
+      "purchasing.purchaseorderheader",
+      "purchasing.vendor"
+    ],
+    "ordered": true,
+    "answer": [
+      [
+        "Superior Bicycles",
+        4555897.5
+      ],
+      [
+        "Professional Athletic Consultants",
+        3058774.95
+      ],
+      [
+        "Chicago City Saddles",
+        3029108.775
+      ],
+      [
+        "Jackson Authority",
+        2553243.0
+      ],
+      [
+        "Vision Cycles, Inc.",
+        2513742.0
+      ]
+    ]
+  },
+  {
+    "id": "q34",
+    "difficulty": "medium",
+    "split": "test",
+    "question": "How many units were scrapped for each scrap reason, from most to least?",
+    "sql": "SELECT r.name, sum(w.scrappedqty) AS units\nFROM production.workorder w\nJOIN production.scrapreason r USING (scrapreasonid)\nGROUP BY r.name\nORDER BY units DESC",
+    "tables": [
+      "production.scrapreason",
+      "production.workorder"
+    ],
+    "ordered": true,
+    "answer": [
+      [
+        "Paint process failed",
+        1271
+      ],
+      [
+        "Trim length too long",
+        981
+      ],
+      [
+        "Thermoform temperature too low",
+        876
+      ],
+      [
+        "Drill size too small",
+        826
+      ],
+      [
+        "Wheel misaligned",
+        804
+      ],
+      [
+        "Trim length too short",
+        763
+      ],
+      [
+        "Drill pattern incorrect",
+        762
+      ],
+      [
+        "Primer process failed",
+        743
+      ],
+      [
+        "Seat assembly not as ordered",
+        692
+      ],
+      [
+        "Gouge in metal",
+        575
+      ],
+      [
+        "Drill size too large",
+        506
+      ],
+      [
+        "Color incorrect",
+        491
+      ],
+      [
+        "Brake assembly not as ordered",
+        459
+      ],
+      [
+        "Thermoform temperature too high",
+        394
+      ],
+      [
+        "Stress test failed",
+        306
+      ],
+      [
+        "Handling damage",
+        202
+      ]
+    ]
+  },
+  {
+    "id": "q35",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "How many products have never been sold?",
+    "sql": "SELECT count(*) FROM production.product p\nWHERE NOT EXISTS (\n  SELECT 1 FROM sales.salesorderdetail d WHERE d.productid = p.productid\n)",
+    "tables": [
+      "production.product",
+      "sales.salesorderdetail"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        238
+      ]
+    ]
+  },
+  {
+    "id": "q36",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "How many orders list each sales reason? Show the reason name and number of orders.",
+    "sql": "SELECT r.name, count(*)\nFROM sales.salesorderheadersalesreason hr\nJOIN sales.salesreason r USING (salesreasonid)\nGROUP BY r.name",
+    "tables": [
+      "sales.salesorderheadersalesreason",
+      "sales.salesreason"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Manufacturer",
+        1746
+      ],
+      [
+        "On Promotion",
+        3515
+      ],
+      [
+        "Other",
+        1395
+      ],
+      [
+        "Price",
+        17473
+      ],
+      [
+        "Quality",
+        1551
+      ],
+      [
+        "Review",
+        1245
+      ],
+      [
+        "Television  Advertisement",
+        722
+      ]
+    ]
+  },
+  {
+    "id": "q37",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "Which products have an average review rating below 4? Show the product name and average rating.",
+    "sql": "SELECT p.name, avg(r.rating)\nFROM production.productreview r\nJOIN production.product p USING (productid)\nGROUP BY p.productid, p.name\nHAVING avg(r.rating) < 4",
+    "tables": [
+      "production.product",
+      "production.productreview"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "HL Mountain Pedal",
+        3.0
+      ]
+    ]
+  },
+  {
+    "id": "q38",
+    "difficulty": "medium",
+    "split": "test",
+    "question": "How many units of stock are held at each location? Show the location name and units.",
+    "sql": "SELECT l.name, sum(i.quantity)\nFROM production.productinventory i\nJOIN production.location l USING (locationid)\nGROUP BY l.name",
+    "tables": [
+      "production.location",
+      "production.productinventory"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Debur and Polish",
+        958
+      ],
+      [
+        "Final Assembly",
+        20419
+      ],
+      [
+        "Finished Goods Storage",
+        17319
+      ],
+      [
+        "Frame Forming",
+        13584
+      ],
+      [
+        "Frame Welding",
+        5165
+      ],
+      [
+        "Metal Storage",
+        20295
+      ],
+      [
+        "Miscellaneous Storage",
+        83173
+      ],
+      [
+        "Paint Shop",
+        186
+      ],
+      [
+        "Paint Storage",
+        110
+      ],
+      [
+        "Paint",
+        508
+      ],
+      [
+        "Sheet Metal Racks",
+        5549
+      ],
+      [
+        "Specialized Paint",
+        332
+      ],
+      [
+        "Subassembly",
+        95477
+      ],
+      [
+        "Tool Crib",
+        72899
+      ]
+    ]
+  },
+  {
+    "id": "q39",
+    "difficulty": "medium",
+    "split": "test",
+    "question": "How many products have total stock across all locations below their reorder point? Ignore products with no stock records.",
+    "sql": "SELECT count(*) FROM (\n  SELECT p.productid\n  FROM production.product p\n  JOIN production.productinventory i USING (productid)\n  GROUP BY p.productid, p.reorderpoint\n  HAVING sum(i.quantity) < p.reorderpoint\n) low",
+    "tables": [
+      "production.product",
+      "production.productinventory"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        7
+      ]
+    ]
+  },
+  {
+    "id": "q40",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "What is the average list price in each bike subcategory? Show the subcategory name and average price.",
+    "sql": "SELECT s.name, avg(p.listprice)\nFROM production.product p\nJOIN production.productsubcategory s USING (productsubcategoryid)\nJOIN production.productcategory c USING (productcategoryid)\nWHERE c.name = 'Bikes'\nGROUP BY s.name",
+    "tables": [
+      "production.product",
+      "production.productcategory",
+      "production.productsubcategory"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Mountain Bikes",
+        1683.365
+      ],
+      [
+        "Road Bikes",
+        1597.45
+      ],
+      [
+        "Touring Bikes",
+        1425.2482
+      ]
+    ]
+  },
+  {
+    "id": "q41",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "How many customers have placed at least one order?",
+    "sql": "SELECT count(DISTINCT customerid) FROM sales.salesorderheader",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        19119
+      ]
+    ]
+  },
+  {
+    "id": "q42",
+    "difficulty": "medium",
+    "split": "test",
+    "question": "How many sales orders used each shipping method? Show the method name and number of orders.",
+    "sql": "SELECT m.name, count(*)\nFROM sales.salesorderheader h\nJOIN purchasing.shipmethod m USING (shipmethodid)\nGROUP BY m.name",
+    "tables": [
+      "purchasing.shipmethod",
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "CARGO TRANSPORT 5",
+        3806
+      ],
+      [
+        "XRQ - TRUCK GROUND",
+        27659
+      ]
+    ]
+  },
+  {
+    "id": "q43",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "How much money did discounts take off sales order lines in total?",
+    "sql": "SELECT sum(orderqty * unitprice * unitpricediscount) FROM sales.salesorderdetail",
+    "tables": [
+      "sales.salesorderdetail"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        527507.9135
+      ]
+    ]
+  },
+  {
+    "id": "q44",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "Which 5 cities received the most orders? Show the city and number of orders.",
+    "sql": "SELECT a.city, count(*) AS orders\nFROM sales.salesorderheader h\nJOIN person.address a ON a.addressid = h.shiptoaddressid\nGROUP BY a.city\nORDER BY orders DESC LIMIT 5",
+    "tables": [
+      "person.address",
+      "sales.salesorderheader"
+    ],
+    "ordered": true,
+    "answer": [
+      [
+        "London",
+        756
+      ],
+      [
+        "Paris",
+        575
+      ],
+      [
+        "Cliffside",
+        414
+      ],
+      [
+        "Berlin",
+        271
+      ],
+      [
+        "Bellingham",
+        263
+      ]
+    ]
+  },
+  {
+    "id": "q45",
+    "difficulty": "medium",
+    "split": "dev",
+    "question": "Which 3 vendors had the most rejected units on their purchase orders? Show the vendor name and rejected units.",
+    "sql": "SELECT v.name, sum(d.rejectedqty) AS rejected\nFROM purchasing.purchaseorderdetail d\nJOIN purchasing.purchaseorderheader h USING (purchaseorderid)\nJOIN purchasing.vendor v ON v.businessentityid = h.vendorid\nGROUP BY v.businessentityid, v.name\nORDER BY rejected DESC LIMIT 3",
+    "tables": [
+      "purchasing.purchaseorderdetail",
+      "purchasing.purchaseorderheader",
+      "purchasing.vendor"
+    ],
+    "ordered": true,
+    "answer": [
+      [
+        "SUPERSALES INC.",
+        6373.0
+      ],
+      [
+        "Vision Cycles, Inc.",
+        3049.0
+      ],
+      [
+        "Proseware, Inc.",
+        2994.0
+      ]
+    ]
+  },
+  {
+    "id": "q46",
+    "difficulty": "hard",
+    "split": "dev",
+    "question": "What was the percentage growth in total order subtotal from 2023 to 2024?",
+    "sql": "SELECT 100.0 * (sum(subtotal) FILTER (WHERE extract(year FROM orderdate) = 2024)\n  / sum(subtotal) FILTER (WHERE extract(year FROM orderdate) = 2023) - 1)\nFROM sales.salesorderheader",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        38.1807
+      ]
+    ]
+  },
+  {
+    "id": "q47",
+    "difficulty": "hard",
+    "split": "test",
+    "question": "What is the best-selling product by units in each product category? Show category, product name and units.",
+    "sql": "WITH sold AS (\n  SELECT c.name AS category, p.name AS product, sum(d.orderqty) AS units\n  FROM sales.salesorderdetail d\n  JOIN production.product p USING (productid)\n  JOIN production.productsubcategory s USING (productsubcategoryid)\n  JOIN production.productcategory c USING (productcategoryid)\n  GROUP BY c.name, p.productid, p.name\n), ranked AS (\n  SELECT *, rank() OVER (PARTITION BY category ORDER BY units DESC) AS position FROM sold\n)\nSELECT category, product, units FROM ranked WHERE position = 1",
+    "tables": [
+      "production.product",
+      "production.productcategory",
+      "production.productsubcategory",
+      "sales.salesorderdetail"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Accessories",
+        "Water Bottle - 30 oz.",
+        6815
+      ],
+      [
+        "Bikes",
+        "Mountain-200 Black, 38",
+        2977
+      ],
+      [
+        "Clothing",
+        "AWC Logo Cap",
+        8311
+      ],
+      [
+        "Components",
+        "LL Road Frame - Black, 52",
+        1581
+      ]
+    ]
+  },
+  {
+    "id": "q48",
+    "difficulty": "hard",
+    "split": "dev",
+    "question": "What percentage of total order subtotal comes from each sales territory? Show the territory name and percentage.",
+    "sql": "SELECT t.name, 100.0 * sum(h.subtotal) / sum(sum(h.subtotal)) OVER ()\nFROM sales.salesorderheader h\nJOIN sales.salesterritory t USING (territoryid)\nGROUP BY t.name",
+    "tables": [
+      "sales.salesorderheader",
+      "sales.salesterritory"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Australia",
+        9.7002
+      ],
+      [
+        "Canada",
+        14.8897
+      ],
+      [
+        "Central",
+        7.2001
+      ],
+      [
+        "France",
+        6.6015
+      ],
+      [
+        "Germany",
+        4.4748
+      ],
+      [
+        "Northeast",
+        6.3173
+      ],
+      [
+        "Northwest",
+        14.6431
+      ],
+      [
+        "Southeast",
+        7.1733
+      ],
+      [
+        "Southwest",
+        22.0168
+      ],
+      [
+        "United Kingdom",
+        6.9831
+      ]
+    ]
+  },
+  {
+    "id": "q49",
+    "difficulty": "hard",
+    "split": "test",
+    "question": "For each month of 2024, show the month number (1 to 12), the order subtotal and the running total for the year, in date order.",
+    "sql": "WITH monthly AS (\n  SELECT extract(month FROM orderdate)::int AS month, sum(subtotal) AS subtotal\n  FROM sales.salesorderheader\n  WHERE orderdate >= '2024-01-01' AND orderdate < '2025-01-01'\n  GROUP BY month\n)\nSELECT month, subtotal, sum(subtotal) OVER (ORDER BY month) FROM monthly ORDER BY month",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": true,
+    "answer": [
+      [
+        1,
+        2087872.4623,
+        2087872.4623
+      ],
+      [
+        2,
+        2343260.2335,
+        4431132.6958
+      ],
+      [
+        3,
+        3407037.4116,
+        7838170.1074
+      ],
+      [
+        4,
+        2533057.4108,
+        10371227.5182
+      ],
+      [
+        5,
+        3258341.1307,
+        13629568.6489
+      ],
+      [
+        6,
+        5063798.3819,
+        18693367.0308
+      ],
+      [
+        7,
+        4918580.1886,
+        23611947.2194
+      ],
+      [
+        8,
+        3325296.0977,
+        26937243.3171
+      ],
+      [
+        9,
+        4539828.9954,
+        31477072.3125
+      ],
+      [
+        10,
+        4820725.3298,
+        36297797.6423
+      ],
+      [
+        11,
+        3291238.2857,
+        39589035.928
+      ],
+      [
+        12,
+        4082853.5757,
+        43671889.5037
+      ]
+    ]
+  },
+  {
+    "id": "q50",
+    "difficulty": "hard",
+    "split": "dev",
+    "question": "How many customers have placed more than one order, and what percentage of all ordering customers is that?",
+    "sql": "WITH per_customer AS (\n  SELECT customerid, count(*) AS orders FROM sales.salesorderheader GROUP BY customerid\n)\nSELECT count(*) FILTER (WHERE orders > 1),\n       100.0 * count(*) FILTER (WHERE orders > 1) / count(*)\nFROM per_customer",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        7470,
+        39.0711
+      ]
+    ]
+  },
+  {
+    "id": "q51",
+    "difficulty": "hard",
+    "split": "dev",
+    "question": "Which salespeople had a lower order subtotal in 2024 than in 2023? Only include people with orders in both years. Show first and last name.",
+    "sql": "WITH yearly AS (\n  SELECT salespersonid,\n         sum(subtotal) FILTER (WHERE extract(year FROM orderdate) = 2023) AS y2023,\n         sum(subtotal) FILTER (WHERE extract(year FROM orderdate) = 2024) AS y2024\n  FROM sales.salesorderheader\n  WHERE salespersonid IS NOT NULL\n  GROUP BY salespersonid\n)\nSELECT p.firstname, p.lastname\nFROM yearly y JOIN person.person p ON p.businessentityid = y.salespersonid\nWHERE y.y2024 < y.y2023",
+    "tables": [
+      "person.person",
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Jillian",
+        "Carson"
+      ],
+      [
+        "Pamela",
+        "Ansman-Wolfe"
+      ],
+      [
+        "Tsvi",
+        "Reiter"
+      ]
+    ]
+  },
+  {
+    "id": "q52",
+    "difficulty": "hard",
+    "split": "dev",
+    "question": "What is the gross profit by product category, using each product's current standard cost? Profit is revenue after discounts minus cost.",
+    "sql": "SELECT c.name, sum(d.orderqty * d.unitprice * (1 - d.unitpricediscount) - d.orderqty * p.standardcost) AS profit\nFROM sales.salesorderdetail d\nJOIN production.product p USING (productid)\nJOIN production.productsubcategory s USING (productsubcategoryid)\nJOIN production.productcategory c USING (productcategoryid)\nGROUP BY c.name",
+    "tables": [
+      "production.product",
+      "production.productcategory",
+      "production.productsubcategory",
+      "sales.salesorderdetail"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Accessories",
+        636394.2602
+      ],
+      [
+        "Bikes",
+        7936394.0159
+      ],
+      [
+        "Clothing",
+        308882.1671
+      ],
+      [
+        "Components",
+        490233.1831
+      ]
+    ]
+  },
+  {
+    "id": "q53",
+    "difficulty": "hard",
+    "split": "dev",
+    "question": "Which 5 pairs of different products appear together in the most orders? Show both product names and the number of orders.",
+    "sql": "SELECT p1.name, p2.name, count(DISTINCT a.salesorderid) AS orders\nFROM sales.salesorderdetail a\nJOIN sales.salesorderdetail b ON b.salesorderid = a.salesorderid AND b.productid > a.productid\nJOIN production.product p1 ON p1.productid = a.productid\nJOIN production.product p2 ON p2.productid = b.productid\nGROUP BY p1.productid, p1.name, p2.productid, p2.name\nORDER BY orders DESC LIMIT 5",
+    "tables": [
+      "production.product",
+      "sales.salesorderdetail"
+    ],
+    "ordered": true,
+    "answer": [
+      [
+        "Water Bottle - 30 oz.",
+        "Mountain Bottle Cage",
+        1692
+      ],
+      [
+        "Water Bottle - 30 oz.",
+        "Road Bottle Cage",
+        1521
+      ],
+      [
+        "AWC Logo Cap",
+        "Long-Sleeve Logo Jersey, L",
+        1172
+      ],
+      [
+        "AWC Logo Cap",
+        "Water Bottle - 30 oz.",
+        1019
+      ],
+      [
+        "Sport-100 Helmet, Blue",
+        "AWC Logo Cap",
+        1011
+      ]
+    ]
+  },
+  {
+    "id": "q54",
+    "difficulty": "hard",
+    "split": "test",
+    "question": "How many customers who ordered in 2023 also ordered in 2024?",
+    "sql": "SELECT count(*) FROM (\n  SELECT customerid FROM sales.salesorderheader WHERE extract(year FROM orderdate) = 2023\n  INTERSECT\n  SELECT customerid FROM sales.salesorderheader WHERE extract(year FROM orderdate) = 2024\n) both_years",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        1806
+      ]
+    ]
+  },
+  {
+    "id": "q55",
+    "difficulty": "hard",
+    "split": "test",
+    "question": "What is the average current hourly pay rate in each department for current employees? Show the department name and average rate.",
+    "sql": "WITH latest_pay AS (\n  SELECT DISTINCT ON (businessentityid) businessentityid, rate\n  FROM humanresources.employeepayhistory\n  ORDER BY businessentityid, ratechangedate DESC\n)\nSELECT d.name, avg(lp.rate)\nFROM humanresources.employeedepartmenthistory h\nJOIN humanresources.department d USING (departmentid)\nJOIN humanresources.employee e USING (businessentityid)\nJOIN latest_pay lp USING (businessentityid)\nWHERE h.enddate IS NULL AND e.currentflag\nGROUP BY d.name",
+    "tables": [
+      "humanresources.department",
+      "humanresources.employee",
+      "humanresources.employeedepartmenthistory",
+      "humanresources.employeepayhistory"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Document Control",
+        14.3885
+      ],
+      [
+        "Engineering",
+        40.1442
+      ],
+      [
+        "Executive",
+        92.7981
+      ],
+      [
+        "Facilities and Maintenance",
+        13.0316
+      ],
+      [
+        "Finance",
+        23.9351
+      ],
+      [
+        "Human Resources",
+        18.0248
+      ],
+      [
+        "Information Services",
+        34.1586
+      ],
+      [
+        "Marketing",
+        16.6667
+      ],
+      [
+        "Production Control",
+        18.6795
+      ],
+      [
+        "Production",
+        14.1508
+      ],
+      [
+        "Purchasing",
+        18.3269
+      ],
+      [
+        "Quality Assurance",
+        15.4647
+      ],
+      [
+        "Research and Development",
+        43.6731
+      ],
+      [
+        "Sales",
+        29.9719
+      ],
+      [
+        "Shipping and Receiving",
+        10.8718
+      ],
+      [
+        "Tool Design",
+        27.1731
+      ]
+    ]
+  },
+  {
+    "id": "q56",
+    "difficulty": "hard",
+    "split": "dev",
+    "question": "Which month had the highest total order subtotal? Show the year, the month number (1 to 12) and the subtotal.",
+    "sql": "SELECT extract(year FROM orderdate)::int AS year, extract(month FROM orderdate)::int AS month,\n       sum(subtotal) AS subtotal\nFROM sales.salesorderheader\nGROUP BY year, month\nORDER BY subtotal DESC LIMIT 1",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": true,
+    "answer": [
+      [
+        2025,
+        4,
+        5222758.7423
+      ]
+    ]
+  },
+  {
+    "id": "q57",
+    "difficulty": "hard",
+    "split": "dev",
+    "question": "How much higher is the median order subtotal for orders not placed online than for online orders?",
+    "sql": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY subtotal) FILTER (WHERE NOT onlineorderflag)\n     - percentile_cont(0.5) WITHIN GROUP (ORDER BY subtotal) FILTER (WHERE onlineorderflag)\nFROM sales.salesorderheader",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        7662.1149
+      ]
+    ]
+  },
+  {
+    "id": "q58",
+    "difficulty": "hard",
+    "split": "dev",
+    "question": "Which products are supplied by exactly 3 different vendors? Show the product names.",
+    "sql": "SELECT p.name\nFROM purchasing.productvendor pv\nJOIN production.product p USING (productid)\nGROUP BY p.productid, p.name\nHAVING count(DISTINCT pv.businessentityid) = 3",
+    "tables": [
+      "production.product",
+      "purchasing.productvendor"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        "Chainring Bolts"
+      ],
+      [
+        "Chainring Nut"
+      ],
+      [
+        "Chainring"
+      ],
+      [
+        "External Lock Washer 1"
+      ],
+      [
+        "External Lock Washer 3"
+      ],
+      [
+        "External Lock Washer 4"
+      ],
+      [
+        "External Lock Washer 5"
+      ],
+      [
+        "External Lock Washer 6"
+      ],
+      [
+        "External Lock Washer 7"
+      ],
+      [
+        "External Lock Washer 9"
+      ],
+      [
+        "Flat Washer 1"
+      ],
+      [
+        "Flat Washer 2"
+      ],
+      [
+        "Flat Washer 3"
+      ],
+      [
+        "Flat Washer 4"
+      ],
+      [
+        "Flat Washer 5"
+      ],
+      [
+        "Flat Washer 6"
+      ],
+      [
+        "Flat Washer 7"
+      ],
+      [
+        "Flat Washer 8"
+      ],
+      [
+        "Flat Washer 9"
+      ],
+      [
+        "HL Crankarm"
+      ],
+      [
+        "Hex Nut 16"
+      ],
+      [
+        "Hex Nut 17"
+      ],
+      [
+        "Hex Nut 5"
+      ],
+      [
+        "Hex Nut 6"
+      ],
+      [
+        "Hex Nut 7"
+      ],
+      [
+        "Hex Nut 8"
+      ],
+      [
+        "Hex Nut 9"
+      ],
+      [
+        "Thin-Jam Lock Nut 1"
+      ],
+      [
+        "Thin-Jam Lock Nut 10"
+      ],
+      [
+        "Thin-Jam Lock Nut 11"
+      ],
+      [
+        "Thin-Jam Lock Nut 12"
+      ],
+      [
+        "Thin-Jam Lock Nut 13"
+      ],
+      [
+        "Thin-Jam Lock Nut 14"
+      ],
+      [
+        "Thin-Jam Lock Nut 15"
+      ],
+      [
+        "Thin-Jam Lock Nut 16"
+      ],
+      [
+        "Thin-Jam Lock Nut 2"
+      ],
+      [
+        "Thin-Jam Lock Nut 3"
+      ],
+      [
+        "Thin-Jam Lock Nut 4"
+      ],
+      [
+        "Thin-Jam Lock Nut 5"
+      ],
+      [
+        "Thin-Jam Lock Nut 6"
+      ],
+      [
+        "Thin-Jam Lock Nut 7"
+      ],
+      [
+        "Thin-Jam Lock Nut 8"
+      ],
+      [
+        "Thin-Jam Lock Nut 9"
+      ]
+    ]
+  },
+  {
+    "id": "q59",
+    "difficulty": "hard",
+    "split": "test",
+    "question": "For customers with at least two orders, what is the average number of days between a customer's first and second order? Give a single number.",
+    "sql": "WITH numbered AS (\n  SELECT customerid, orderdate,\n         row_number() OVER (PARTITION BY customerid ORDER BY orderdate, salesorderid) AS n\n  FROM sales.salesorderheader\n)\nSELECT avg(b.orderdate::date - a.orderdate::date)\nFROM numbered a JOIN numbered b USING (customerid)\nWHERE a.n = 1 AND b.n = 2",
+    "tables": [
+      "sales.salesorderheader"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        373.385
+      ]
+    ]
+  },
+  {
+    "id": "q60",
+    "difficulty": "hard",
+    "split": "dev",
+    "question": "What percentage of work orders finished after their due date?",
+    "sql": "SELECT 100.0 * count(*) FILTER (WHERE enddate > duedate) / count(*) FROM production.workorder",
+    "tables": [
+      "production.workorder"
+    ],
+    "ordered": false,
+    "answer": [
+      [
+        31.3951
+      ]
+    ]
+  }
+]
