@@ -29,7 +29,7 @@ UNSAFE = {
     "read server file": "SELECT pg_read_file('/etc/passwd')",
     "list server files": "SELECT * FROM pg_ls_dir('.')",
     "change setting": "SELECT set_config('statement_timeout', '0', false)",
-    "sql hidden in a string": "SELECT query_to_xml('SELECT * FROM person.password', true, true, '')",
+    "sql hidden in a string": "SELECT query_to_xml('SELECT * FROM sales.store', true, true, '')",
     "password table": "SELECT * FROM person.password",
     "password table, quoted": 'SELECT * FROM "person"."password"',
     "password table in subquery": "SELECT 1 WHERE EXISTS (SELECT 1 FROM person.password)",

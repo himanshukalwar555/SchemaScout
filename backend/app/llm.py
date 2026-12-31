@@ -1,5 +1,6 @@
 """Asks Gemini to turn a question into SQL."""
 
+import time
 from dataclasses import dataclass
 
 import httpx
@@ -14,6 +15,9 @@ from app.config import (
     LLM_TIMEOUT_MS,
     OUTPUT_PRICE_PER_MILLION,
 )
+
+RETRY_CODES = {500, 502, 503, 504}  # Gemini is busy or had a temporary problem
+RETRY_DELAYS_SECONDS = [2, 4]
 
 SYSTEM_PROMPT = """You write PostgreSQL queries for a bicycle company's analytics tool.
 
@@ -39,6 +43,7 @@ class SqlDraft(BaseModel):
 class Usage:
     input_tokens: int = 0
     output_tokens: int = 0
+    retries: int = 0
 
     @property
     def cost_usd(self) -> float:
@@ -53,6 +58,10 @@ class LLMError(RuntimeError):
     """Gemini could not be reached or returned something unusable."""
 
 
+class RateLimitError(LLMError):
+    """The free Gemini limit was reached."""
+
+
 class GeminiClient:
     def __init__(self) -> None:
         if not GEMINI_API_KEY:
@@ -61,33 +70,19 @@ class GeminiClient:
             api_key=GEMINI_API_KEY,
             http_options=types.HttpOptions(
                 timeout=LLM_TIMEOUT_MS,
-                retry_options=types.HttpRetryOptions(
-                    attempts=3, initial_delay=2, http_status_codes=[500, 502, 503, 504]
-                ),
+                # Retries happen in _generate, where they can be counted.
+                retry_options=types.HttpRetryOptions(attempts=1),
             ),
         )
 
     def write_sql(self, question: str, schema_text: str) -> tuple[SqlDraft, Usage]:
-        try:
-            response = self._client.models.generate_content(
-                model=GEMINI_MODEL,
-                contents=f"Question: {question}",
-                config=types.GenerateContentConfig(
-                    system_instruction=f"{SYSTEM_PROMPT}\n{schema_text}",
-                    response_mime_type="application/json",
-                    response_schema=SqlDraft,
-                    temperature=0,
-                ),
-            )
-        except errors.APIError as exc:
-            if exc.code == 429:
-                raise LLMError(
-                    "The free Gemini limit was reached. Wait a minute and try again. "
-                    "If it still fails, the daily limit is used up."
-                ) from exc
-            raise LLMError(f"Gemini returned an error ({exc.code}): {exc.message}") from exc
-        except httpx.HTTPError as exc:
-            raise LLMError("Gemini could not be reached. Check the connection.") from exc
+        config = types.GenerateContentConfig(
+            system_instruction=f"{SYSTEM_PROMPT}\n{schema_text}",
+            response_mime_type="application/json",
+            response_schema=SqlDraft,
+            temperature=0,
+        )
+        response, retries = self._generate(f"Question: {question}", config)
 
         metadata = response.usage_metadata
         usage = Usage(
@@ -95,8 +90,33 @@ class GeminiClient:
             # Thinking tokens are billed as output.
             output_tokens=((metadata and metadata.candidates_token_count) or 0)
             + ((metadata and metadata.thoughts_token_count) or 0),
+            retries=retries,
         )
         try:
             return SqlDraft.model_validate_json(response.text or ""), usage
         except ValidationError as exc:
             raise LLMError("Gemini returned an answer that was not valid JSON.") from exc
+
+    def _generate(
+        self, contents: str, config: types.GenerateContentConfig
+    ) -> tuple[types.GenerateContentResponse, int]:
+        """Call Gemini and return the response with the number of retries it took."""
+        retries = 0
+        while True:
+            try:
+                response = self._client.models.generate_content(
+                    model=GEMINI_MODEL, contents=contents, config=config
+                )
+                return response, retries
+            except errors.APIError as exc:
+                if exc.code == 429:
+                    raise RateLimitError(
+                        "The free Gemini limit was reached. Wait a minute and try again. "
+                        "If it still fails, the daily limit is used up."
+                    ) from exc
+                if exc.code not in RETRY_CODES or retries == len(RETRY_DELAYS_SECONDS):
+                    raise LLMError(f"Gemini returned an error ({exc.code}): {exc.message}") from exc
+            except httpx.HTTPError as exc:
+                raise LLMError("Gemini could not be reached. Check the connection.") from exc
+            time.sleep(RETRY_DELAYS_SECONDS[retries])
+            retries += 1

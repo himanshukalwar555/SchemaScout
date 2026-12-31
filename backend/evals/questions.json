@@ -1665,7 +1665,8 @@
         "AWC Logo Cap",
         1011
       ]
-    ]
+    ],
+    "swappable": true
   },
   {
     "id": "q54",

@@ -27,6 +27,7 @@ class Answer(BaseModel):
     rows: list[list[Any]] = []
     truncated: bool = False
     llm_ms: int = 0
+    llm_retries: int = 0
     db_ms: int = 0
     total_ms: int = 0
     input_tokens: int = 0
@@ -44,6 +45,7 @@ def answer_question(
         question=question,
         sql=draft.sql.strip(),
         llm_ms=_elapsed_ms(started),
+        llm_retries=usage.retries,
         input_tokens=usage.input_tokens,
         output_tokens=usage.output_tokens,
         cost_usd=usage.cost_usd,
