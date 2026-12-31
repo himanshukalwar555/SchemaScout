@@ -2,6 +2,7 @@
 
 from types import SimpleNamespace
 
+import httpx2
 import pytest
 from google.genai import errors
 
@@ -47,9 +48,29 @@ def test_retries_are_counted(gemini):
     assert usage.output_tokens == 100
 
 
-def test_gives_up_after_two_retries(gemini):
-    with pytest.raises(llm.LLMError):
-        gemini(*[api_error(503)] * 3).write_sql("q", "")
+@pytest.mark.parametrize("error", [httpx2.ReadTimeout("slow"), httpx2.ConnectError("offline")])
+def test_network_problems_are_retried(gemini, error):
+    _, usage = gemini(error, GOOD).write_sql("q", "")
+    assert usage.retries == 1
+
+
+@pytest.mark.parametrize("error", [api_error(503), httpx2.ReadTimeout("slow")])
+def test_gives_up_after_two_retries(gemini, error):
+    with pytest.raises(llm.TemporaryLLMError):
+        gemini(error, error, error, GOOD).write_sql("q", "")
+
+
+def test_wrong_key_is_not_retried(gemini):
+    with pytest.raises(llm.LLMError) as caught:
+        gemini(api_error(400), GOOD).write_sql("q", "")
+    assert not isinstance(caught.value, llm.TemporaryLLMError)
+
+
+def test_unreadable_answer_gives_no_sql(gemini):
+    broken = SimpleNamespace(text='{"sql": "SEL', usage_metadata=GOOD.usage_metadata)
+    draft, usage = gemini(broken).write_sql("q", "")
+    assert draft.sql == ""
+    assert usage.input_tokens == 1000
 
 
 def test_rate_limit_is_not_retried(gemini):

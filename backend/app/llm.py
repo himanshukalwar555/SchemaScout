@@ -3,7 +3,7 @@
 import time
 from dataclasses import dataclass
 
-import httpx
+import httpx2  # the HTTP library used by google-genai
 from google import genai
 from google.genai import errors, types
 from pydantic import BaseModel, Field, ValidationError
@@ -58,7 +58,11 @@ class LLMError(RuntimeError):
     """Gemini could not be reached or returned something unusable."""
 
 
-class RateLimitError(LLMError):
+class TemporaryLLMError(LLMError):
+    """Gemini is busy, slow or unreachable. Trying again later may work."""
+
+
+class RateLimitError(TemporaryLLMError):
     """The free Gemini limit was reached."""
 
 
@@ -94,15 +98,16 @@ class GeminiClient:
         )
         try:
             return SqlDraft.model_validate_json(response.text or ""), usage
-        except ValidationError as exc:
-            raise LLMError("Gemini returned an answer that was not valid JSON.") from exc
+        except ValidationError:
+            return SqlDraft(sql="", reason="The AI returned an unreadable answer."), usage
 
     def _generate(
         self, contents: str, config: types.GenerateContentConfig
     ) -> tuple[types.GenerateContentResponse, int]:
         """Call Gemini and return the response with the number of retries it took."""
-        retries = 0
-        while True:
+        for retries in range(len(RETRY_DELAYS_SECONDS) + 1):
+            if retries:
+                time.sleep(RETRY_DELAYS_SECONDS[retries - 1])
             try:
                 response = self._client.models.generate_content(
                     model=GEMINI_MODEL, contents=contents, config=config
@@ -114,9 +119,11 @@ class GeminiClient:
                         "The free Gemini limit was reached. Wait a minute and try again. "
                         "If it still fails, the daily limit is used up."
                     ) from exc
-                if exc.code not in RETRY_CODES or retries == len(RETRY_DELAYS_SECONDS):
+                if exc.code not in RETRY_CODES:
                     raise LLMError(f"Gemini returned an error ({exc.code}): {exc.message}") from exc
-            except httpx.HTTPError as exc:
-                raise LLMError("Gemini could not be reached. Check the connection.") from exc
-            time.sleep(RETRY_DELAYS_SECONDS[retries])
-            retries += 1
+                problem = f"Gemini is busy ({exc.code})."
+            except httpx2.TimeoutException:
+                problem = "Gemini did not answer in time."
+            except httpx2.TransportError:
+                problem = "Gemini could not be reached. Check the internet connection."
+        raise TemporaryLLMError(problem)

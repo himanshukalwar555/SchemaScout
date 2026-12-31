@@ -28,13 +28,13 @@ from scoring import is_correct  # noqa: E402
 
 from app.config import CORE_TABLES, GEMINI_MODEL  # noqa: E402
 from app.database import create_pool  # noqa: E402
-from app.llm import SYSTEM_PROMPT, GeminiClient, LLMError, RateLimitError  # noqa: E402
+from app.llm import SYSTEM_PROMPT, GeminiClient, LLMError, TemporaryLLMError  # noqa: E402
 from app.pipeline import answer_question  # noqa: E402
 from app.schema import describe_tables  # noqa: E402
 
 RESULTS_DIR = EVALS_DIR / "results"
 SECONDS_BETWEEN_REQUESTS = 7  # stays under 10 requests a minute
-RATE_LIMIT_WAIT_SECONDS = 65
+WAIT_SECONDS = 65  # long enough for the per-minute limit to reset
 
 
 def main() -> None:
@@ -61,7 +61,7 @@ def main() -> None:
             if item["id"] in done:
                 continue
             started = time.monotonic()
-            answer = ask_with_wait(
+            answer, waits = ask_with_wait(
                 lambda item=item: answer_question(item["question"], llm, pool, schema_text)
             )
             correct = answer.status == "ok" and is_correct(answer.rows, item)
@@ -75,6 +75,7 @@ def main() -> None:
                     "message": answer.message,
                     "sql": answer.sql,
                     "rows": answer.rows[:10],
+                    "waits": waits,
                     "missing_tables": [t for t in item["tables"] if f"\n{t}(" not in schema_text],
                     **answer.model_dump(
                         include={
@@ -128,15 +129,18 @@ def load_run(path: Path, args: argparse.Namespace, setup: dict) -> dict:
 
 
 def ask_with_wait(ask):
-    """Wait out the per-minute limit. A daily limit still stops the run."""
-    for attempt in range(3):
+    """Wait out a busy Gemini or the per-minute limit. Give up after two waits.
+
+    Returns the answer and the number of waits, which are not part of its timings.
+    """
+    for waits in range(3):
         try:
-            return ask()
-        except RateLimitError:
-            if attempt == 2:
+            return ask(), waits
+        except TemporaryLLMError as exc:
+            if waits == 2:
                 raise
-            print(f"  Gemini limit reached, waiting {RATE_LIMIT_WAIT_SECONDS} seconds ...")
-            time.sleep(RATE_LIMIT_WAIT_SECONDS)
+            print(f"  {exc} Waiting {WAIT_SECONDS} seconds ...", flush=True)
+            time.sleep(WAIT_SECONDS)
 
 
 def summarize(results: list[dict]) -> dict:
@@ -158,7 +162,9 @@ def summarize(results: list[dict]) -> dict:
         "p95_total_ms": percentile([r["total_ms"] for r in results], 95),
         "median_llm_ms": round(statistics.median(r["llm_ms"] for r in results)),
         "median_db_ms": round(statistics.median(r["db_ms"] for r in results)),
-        "questions_with_llm_retries": sum(r["llm_retries"] > 0 for r in results),
+        "questions_with_llm_retries": sum(
+            r["llm_retries"] > 0 or r["waits"] > 0 for r in results
+        ),
         "average_input_tokens": round(statistics.mean(r["input_tokens"] for r in results)),
         "average_output_tokens": round(statistics.mean(r["output_tokens"] for r in results)),
         "average_cost_usd": round(statistics.mean(r["cost_usd"] for r in results), 6),
